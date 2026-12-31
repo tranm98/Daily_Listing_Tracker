@@ -13,6 +13,8 @@ print(today)
 
 entry_exists = False
 
+today_total = 0
+
 for record in daily_listings:
     if record["date"] == today.isoformat():
         entry_exists = True
@@ -58,9 +60,11 @@ else:
 with open("daily_listings.json", "w") as file:
     json.dump(daily_listings, file)
 handbag_total = 0
+shoes_total = 0
+accessories_total = 0
     
 for record in daily_listings:
-    if record["category"] == "Handbag":
-        handbag_total += record["quantity"]
+    if record["date"] == today.isoformat():
+        today_total += record["quantity"]
             
-print (handbag_total)
+print (today_total)
